@@ -14,16 +14,18 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'snake-game' title`, () => {
+  it('should start with a ready board', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('snake-game');
+    expect(app.state).toBe('ready');
+    expect(app.snakeLength).toBe(3);
+    expect(app.cells.length).toBe(441);
   });
 
-  it('should render title', () => {
+  it('should render the game title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, snake-game');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Snake Rush');
   });
 });
